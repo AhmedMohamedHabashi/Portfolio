@@ -463,6 +463,58 @@ span {
   padding-top: 0.5rem;
 }
 
+.projects {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding-bottom: 5rem;
+}
+
+.projects .projects-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  width: 100%;
+}
+
+.projects-row .education-content {
+  display: flex;
+  flex: 1 1 40rem;
+}
+
+.projects-row .project-wide {
+  flex-basis: 100%;
+}
+
+.projects-row .education-content .content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.projects-row .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.projects-row .project-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.5rem;
+  color: var(--main-bg-color);
+  transition: 0.3s;
+}
+
+.projects-row .project-links a:hover {
+  color: var(--text-bg-color);
+}
+
 .skills {
   min-height: auto;
   padding-bottom: 7rem;
@@ -476,13 +528,16 @@ span {
 }
 
 .skills .skills-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem;
+  align-items: stretch;
 }
 
 .skills-row .skills-column {
-  flex: 1 1 40rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .skills-column .title {
@@ -492,12 +547,21 @@ span {
   margin: 0 0 1.5rem;
 }
 
+@media (min-width: 992px) {
+  .skills-column .title {
+    min-height: 7.6rem;
+  }
+}
+
 .skills-column .skills-box {
   position: relative;
+  flex: 1;
+  display: flex;
 }
 
 .skills-box .skills-content {
   position: relative;
+  width: 100%;
   border: 0.2rem solid var(--main-bg-color);
   border-radius: 0.6rem;
   padding: 0.5rem 1.5rem;
@@ -550,36 +614,11 @@ span {
   background: var(--main-bg-color);
 }
 
-.skills-column:nth-child(1) .skills-content .progress:nth-child(1) .bar span {
-  width: 80%;
-}
-
-.skills-column:nth-child(1) .skills-content .progress:nth-child(2) .bar span {
-  width: 70%;
-}
-
-.skills-column:nth-child(1) .skills-content .progress:nth-child(3) .bar span {
-  width: 50%;
-}
-
-.skills-column:nth-child(1) .skills-content .progress:nth-child(4) .bar span {
-  width: 50%;
-}
-
-.skills-column:nth-child(2) .skills-content .progress:nth-child(1) .bar span {
-  width: 90%;
-}
-
-.skills-column:nth-child(2) .skills-content .progress:nth-child(2) .bar span {
-  width: 60%;
-}
-
-.skills-column:nth-child(2) .skills-content .progress:nth-child(3) .bar span {
-  width: 50%;
-}
-
-.skills-column:nth-child(2) .skills-content .progress:nth-child(4) .bar span {
-  width: 60%;
+@media (max-width: 991px) {
+  .skills .skills-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4rem;
+  }
 }
 
 .contact {
@@ -660,6 +699,27 @@ span {
 
 .contact form .btn-box.btns .btn {
   cursor: pointer;
+}
+
+.contact .contact-direct {
+  position: relative;
+  max-width: 70rem;
+  margin: 2rem auto 0;
+  text-align: center;
+  font-size: 1.6rem;
+}
+
+.contact .contact-direct a {
+  color: var(--main-bg-color);
+  transition: 0.3s;
+}
+
+.contact .contact-direct a:hover {
+  color: var(--text-bg-color);
+}
+
+.contact .contact-direct a i {
+  padding-right: 0.4rem;
 }
 
 .footer {
@@ -759,6 +819,7 @@ section:nth-child(odd) .animate.scroll,
 
 .about.show-animate .animate.scroll,
 .education.show-animate .animate.scroll,
+.projects.show-animate .animate.scroll,
 .skills.show-animate .animate.scroll,
 .contact.show-animate .animate.scroll,
 .footer.show-animate .animate.scroll {
